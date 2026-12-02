@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Search Focus options</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <h1>Search Focus</h1>
+
+  <section>
+    <h2>Shortcut</h2>
+    <p>Default: <kbd>Alt</kbd>+<kbd>K</kbd>. Press it again to cycle through other search boxes on the page.
+      To change it: <code>about:addons</code> → gear menu → <em>Manage Extension Shortcuts</em>.</p>
+  </section>
+
+  <section>
+    <h2>Per-site rules</h2>
+    <p>Only needed when the automatic guess picks the wrong field. One rule per line:</p>
+    <pre>example.com  input#search
+example.com  button.search-toggle -> input#search</pre>
+    <p>The first form focuses the element. The second clicks the first element, then waits for the second one and focuses it.
+      A host also matches its subdomains; lines starting with <code>#</code> are ignored.</p>
+    <textarea id="rules" spellcheck="false" rows="12" placeholder="# host  [open-selector ->] input-selector"></textarea>
+    <div class="row">
+      <button id="save" type="button">Save</button>
+      <span id="status" role="status"></span>
+    </div>
+    <ul id="errors"></ul>
+  </section>
+
+  <script src="../src/rules.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

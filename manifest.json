@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Search Focus",
+  "version": "0.1.0",
+  "description": "One shortcut to jump into the search box of any website.",
+  "author": "Emanuele Zanoni",
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "permissions": ["activeTab", "scripting", "storage"],
+  "background": {
+    "scripts": ["src/background.js"]
+  },
+  "action": {
+    "default_title": "Focus the search box (Alt+K)",
+    "default_icon": "icons/icon.svg"
+  },
+  "commands": {
+    "focus-search": {
+      "suggested_key": {
+        "default": "Alt+K"
+      },
+      "description": "Focus the search box of the current page (press again to cycle)"
+    }
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": false
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "search-focus@emanuelezanoni",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  }
+}

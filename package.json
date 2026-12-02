@@ -1,0 +1,17 @@
+{
+  "name": "search-focus",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Firefox/Zen extension: one shortcut to jump into the search box of any website.",
+  "license": "MIT",
+  "scripts": {
+    "lint": "web-ext lint",
+    "build": "web-ext build --overwrite-dest",
+    "start": "web-ext run",
+    "sign": "web-ext sign --channel=unlisted",
+    "test": "python3 test/check_fixtures.py"
+  },
+  "devDependencies": {
+    "web-ext": "^8.0.0"
+  }
+}
