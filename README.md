@@ -54,9 +54,19 @@ python3 test/check_fixtures.py --url https://en.wikipedia.org   # also probe liv
 
 To try it in Zen without signing: `about:debugging#/runtime/this-firefox` → *Load Temporary Add-on…* → select `manifest.json`. It stays loaded until Zen restarts.
 
+## Install without signing (Zen)
+
+Zen honors `xpinstall.signatures.required`, so an unsigned build can be installed permanently:
+
+1. `npm run build`, then rename `dist/search_focus-<version>.zip` to `.xpi`.
+2. `about:config` → set `xpinstall.signatures.required` to `false`.
+3. `about:addons` → gear menu → *Install Add-on From File…* → pick the `.xpi`.
+
+Stock Firefox release ignores that pref and needs a signed build (below).
+
 ## Publishing
 
-Firefox-based release builds (Zen included) only install signed extensions permanently. To sign:
+To sign for stock Firefox:
 
 - **Self-distributed (unlisted):** `npx web-ext sign --channel=unlisted --api-key=… --api-secret=…` with AMO API credentials from <https://addons.mozilla.org/developers/addon/api/key/>. You get a signed `.xpi` back; no public listing.
 - **Public listing:** `--channel=listed`, or upload the `npm run build` zip on AMO. It then goes through Mozilla's review.
