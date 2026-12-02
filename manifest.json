@@ -4,13 +4,20 @@
   "version": "0.1.0",
   "description": "One shortcut to jump into the search box of any website.",
   "author": "Emanuele Zanoni",
+  "homepage_url": "https://github.com/emanuelezanoni/search-focus",
   "icons": {
     "48": "icons/icon.svg",
     "96": "icons/icon.svg"
   },
-  "permissions": ["activeTab", "scripting", "storage"],
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
   "background": {
-    "scripts": ["src/background.js"]
+    "scripts": [
+      "src/background.js"
+    ]
   },
   "action": {
     "default_title": "Focus the search box (Alt+K)",
@@ -33,7 +40,9 @@
       "id": "search-focus@emanuelezanoni",
       "strict_min_version": "140.0",
       "data_collection_permissions": {
-        "required": ["none"]
+        "required": [
+          "none"
+        ]
       }
     }
   }
